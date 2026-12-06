@@ -63,6 +63,7 @@ What the script does:
 3. Checks each answer with `eval/checks.py`.
 4. Prints a per-question table and the score.
 5. Below that, prints each failure with the question, what was expected and your bot's full answer.
+6. Saves the run to its own file in `eval/runs/`.
 
 Incomplete slots are skipped (the script tells you how many). If `ask_bot()` raises an error on a question, that question counts as a fail, the error is shown, and the run continues.
 
@@ -133,6 +134,10 @@ The checks are deliberately simple, which means a pass is evidence rather than p
 
 A failure isn't always the bot's fault either. Read the full answer: it may be right in a format the check doesn't understand, or your expected answer may be wrong. Fix whichever is actually broken.
 
+## Saved runs
+
+Each run is saved as its own file in `eval/runs/`, named after the date and time it ran, and nothing is ever overwritten. Commit these files with your project. To see what a change did, compare two runs question by question: which questions it fixed and which it broke. A model doesn't answer the same way every time, so run the eval more than once before trusting a score.
+
 ## Using it with a custom capstone
 
 The 5 examples are written for the course dataset. If you built your bot on your own data:
@@ -150,5 +155,6 @@ eval/
 ├── connect.py           # the one function you wire to your bot
 ├── run_eval.py          # orchestrator (reads YAML, calls ask_bot, prints the score)
 ├── checks.py            # the number, text and refusal checks
+├── runs/                # one JSON file per run, created when you first run the eval
 └── README.md            # this file
 ```
